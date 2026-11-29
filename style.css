@@ -564,3 +564,29 @@ h3.sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; mar
 .v-left { left: 5%; width: 25%; }
 .v-mid { left: 36.5%; width: 26.5%; }
 .v-right { left: 64.5%; width: 30%; }
+
+/* ---------- v7: page 9 Venn, still images in the overlap only ---------- */
+.venn.v2 { aspect-ratio: 960 / 612; max-width: 1060px; }
+.venn.v2 .lens { fill: var(--yellow); }
+.scene.seen .venn.v2 .lens { opacity: .9; }
+.venn.v2 .ring { stroke-width: 2.5; stroke-dasharray: 1900; stroke-dashoffset: 1900; }
+.venn.v2 .ring-label { font-family: var(--sans); font-weight: 900; font-size: 22px; fill: #c8372d; letter-spacing: .04em; }
+.venn.v2 .v-left { left: 7%; width: 21%; }
+.venn.v2 .v-mid { left: 32.5%; width: 35%; }
+.venn.v2 .v-right { left: 71.5%; width: 22%; }
+.venn.v2 .v-left ul, .venn.v2 .v-right ul { grid-template-columns: 1fr; gap: 12px; }
+.venn.v2 .v-mid ul { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.venn.v2 .v-mid .v-head { font-size: .8rem; letter-spacing: .1em; }
+.venn.v2 .v-group li b { font-size: .92rem; }
+.venn.v2 .v-mid li b { font-size: .9rem; }
+.venn.v2 .v-detail { max-height: none; overflow: visible; font-size: .68rem; }
+.venn.v2 .v-thumb { border-width: 2px; }
+@media (max-width: 900px) {
+  .venn.v2 { aspect-ratio: auto; }
+  .venn.v2 .v-mid { background: var(--yellow); }
+  .venn.v2 .v-group { width: auto; }
+  .venn.v2 .v-mid ul { grid-template-columns: 1fr 1fr; }
+}
+.venn.v2 .v-mid { left: 35%; width: 30%; transform: translateY(-47%); }
+.venn.v2 .v-mid ul { gap: 8px 12px; }
+.venn.v2 .v-mid li b { font-size: .84rem; }

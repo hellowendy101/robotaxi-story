@@ -201,29 +201,29 @@
     <p class="sec"><b>09</b> Checking the work</p>
     <h2>Four findings both methods agree on</h2>
     <p class="note">The rules read checkbox fields. The topics read free text. Where they overlap, the finding stands on firmer ground.</p>
-    <div class="venn" role="group" aria-label="Venn diagram of findings from association rules, the topic model, and both">
-      <svg viewBox="0 -34 960 556" aria-hidden="true">
-        <defs><clipPath id="clip-left"><ellipse cx="315" cy="244" rx="305" ry="244"/></clipPath></defs>
-        <ellipse class="lens" cx="645" cy="244" rx="305" ry="244" clip-path="url(#clip-left)"/>
-        <ellipse class="ring" cx="315" cy="244" rx="305" ry="244"/>
-        <ellipse class="ring" cx="645" cy="244" rx="305" ry="244"/>
-        <text class="ring-label" x="315" y="-12" text-anchor="middle">ASSOCIATION RULES · CHECKBOX FIELDS</text>
-        <text class="ring-label" x="645" y="512" text-anchor="middle">TOPIC MODEL · NARRATIVES</text>
+    <div class="venn v2" role="group" aria-label="Venn diagram: findings from association rule mining only, from the structural topic model only, and from both">
+      <svg viewBox="0 -44 960 612" aria-hidden="true">
+        <defs><clipPath id="clip-left"><ellipse cx="360" cy="262" rx="305" ry="262"/></clipPath></defs>
+        <ellipse class="lens" cx="600" cy="262" rx="305" ry="262" clip-path="url(#clip-left)"/>
+        <ellipse class="ring" cx="360" cy="262" rx="305" ry="262"/>
+        <ellipse class="ring" cx="600" cy="262" rx="305" ry="262"/>
+        <text class="ring-label" x="250" y="-16" text-anchor="middle">ASSOCIATION RULE MINING</text>
+        <text class="ring-label" x="710" y="-16" text-anchor="middle">STRUCTURAL TOPIC MODEL</text>
       </svg>
       <div class="v-group v-left"><p class="v-head mono">Only the rules</p><ul>
-        <li tabindex="0"><span class="v-thumb" data-scene="ped"></span><b>Pedestrian or cyclist → injury</b><span class="mono v-detail">6.1× average · 24 crashes, too few for a topic</span></li>
+        <li><b>Pedestrian or cyclist → injury</b><span class="mono v-detail">6.1× the average injury rate; 24 crashes, too few to form a topic</span></li>
       </ul></div>
-      <div class="v-group v-mid"><p class="v-head mono">Both</p><ul>
-        <li tabindex="0"><span class="v-thumb" data-scene="stopsign"></span><b>Rear-ended while stopped</b><span class="mono v-detail">rules 91% · topics 33%</span></li>
-        <li tabindex="0"><span class="v-thumb plus" data-scene="queue"></span><b>Rear-ends injure more</b><span class="mono v-detail">2.6–2.9× · +6.4 pts</span></li>
-        <li tabindex="0"><span class="v-thumb" data-scene="narrow"></span><b>Large vehicles, few injuries</b><span class="mono v-detail">3.5% injured · −8.2 pts</span></li>
-        <li tabindex="0"><span class="v-thumb" data-scene="backing"></span><b>Backed into the front</b><span class="mono v-detail">72% · in 2 topics</span></li>
+      <div class="v-group v-mid"><p class="v-head mono">Found by both</p><ul>
+        <li><span class="v-thumb" data-scene="stopsign"></span><b>Rear-ended while stopped</b><span class="mono v-detail">rules 91% · topics 33%</span></li>
+        <li><span class="v-thumb plus" data-scene="queue"></span><b>Rear-ends injure more</b><span class="mono v-detail">2.6–2.9× · +6.4 pts</span></li>
+        <li><span class="v-thumb" data-scene="narrow"></span><b>Large vehicles, few injuries</b><span class="mono v-detail">3.5% injured · −8.2 pts</span></li>
+        <li><span class="v-thumb" data-scene="backing"></span><b>Backed into the front</b><span class="mono v-detail">72% · in 2 topics</span></li>
       </ul></div>
       <div class="v-group v-right"><p class="v-head mono">Only the narratives</p><ul>
-        <li tabindex="0"><span class="v-thumb" data-scene="pickup"></span><b>Curbside pickup</b><span class="mono v-detail">10.6% of narrative content</span></li>
-        <li tabindex="0"><span class="v-thumb" data-scene="dualleft"></span><b>Dual left turns</b><span class="mono v-detail">11.0%</span></li>
-        <li tabindex="0"><span class="v-thumb" data-scene="lot"></span><b>Lot-entrance scrapes</b><span class="mono v-detail">6.0%</span></li>
-        <li tabindex="0"><span class="v-thumb" data-scene="hazard"></span><b>Downed utility lines</b><span class="mono v-detail">within a 7.3% topic</span></li>
+        <li><b>Curbside pickup and drop-off</b><span class="mono v-detail">10.6% of narrative content</span></li>
+        <li><b>Dual left-turn lanes</b><span class="mono v-detail">11.0%</span></li>
+        <li><b>Scrapes at parking-lot entrances</b><span class="mono v-detail">6.0%</span></li>
+        <li><b>Downed utility lines</b><span class="mono v-detail">within a 7.3% topic</span></li>
       </ul></div>
     </div>
     <div id="agree-table" hidden></div>

@@ -179,6 +179,7 @@ function fillWaffles(scope) {
 if (window.SCENES) {
   $("#ped-anim").innerHTML = SCENES.realisticPed();
   document.querySelectorAll(".v-thumb[data-scene]").forEach((el) => (el.innerHTML = SCENES.scene(el.dataset.scene)));
+  SCENES.still($(".venn"));   // page 9 uses still images, not animations
   SCENES.freeze(document);
 }
 

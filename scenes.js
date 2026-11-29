@@ -184,6 +184,8 @@
     realistic,
     realisticPed,
     scene: (name, night) => S[name](night),
+    // show a scene as a still image at its crash moment
+    still: (root, frac = 0.66) => root.querySelectorAll("svg.tscene").forEach((svg) => { if (svg.pauseAnimations) { svg.pauseAnimations(); svg.setCurrentTime(D * frac); } }),
     // respect reduced motion: freeze SMIL scenes on their crash frame
     freeze: (root) => {
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
