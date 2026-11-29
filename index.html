@@ -17,15 +17,20 @@
 <!-- 01 Cover -->
 <section class="scene cover" id="s-cover" data-label="Cover">
   <canvas id="lidar" aria-hidden="true"></canvas>
-  <div class="hud mono" aria-hidden="true">
-    <p>LIDAR · 360° · 10 HZ</p><p><b>AUTONOMOUS</b> · 24 MPH</p><p>OBJECTS TRACKED: <span id="hud-objects">27</span></p>
-  </div>
+  <svg class="cabin" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="cabin-frame" d="M0,0 H1600 V70 Q800,40 0,70 Z"/>
+    <path class="cabin-frame" d="M0,0 L110,0 L300,640 L0,700 Z"/><path class="cabin-frame" d="M1600,0 L1490,0 L1300,640 L1600,700 Z"/>
+    <path class="dash" d="M0,640 Q800,560 1600,640 V900 H0 Z"/><path class="dash-edge" d="M0,640 Q800,560 1600,640"/>
+    <g class="screen"><rect x="690" y="655" width="300" height="110" rx="10"/><text x="840" y="700" text-anchor="middle" class="scr-1">AUTONOMOUS</text><text x="840" y="738" text-anchor="middle" class="scr-2">24 MPH · LIDAR ACTIVE</text></g>
+    <g transform="translate(330 850)"><g class="wheel"><circle r="190" class="wheel-rim"/><circle r="150" class="wheel-gap"/><path class="wheel-spoke" d="M-150,0 H-55 M55,0 H150 M0,55 V150"/><circle r="55" class="wheel-hub"/><text y="8" text-anchor="middle" class="wheel-txt">NO DRIVER</text></g></g>
+  </svg>
+  <div class="hud mono" aria-hidden="true"><p>LIDAR · 360° · 10 HZ</p><p>OBJECTS TRACKED: <span id="hud-objects">27</span></p></div>
   <div class="cover-text">
     <p class="form-tag">FILE: NHTSA SGO / ADS INCIDENT REPORTS · 06.2025–09.2026</p>
     <h1 class="cover-title">Driverless, Not Crashless</h1>
     <p class="cover-sub">Text and Pattern Mining of 1,550 NHTSA Robotaxi Crash Reports to Inform DC Policy</p>
-    <p class="cover-by mono"><span id="cover-name"></span>Georgetown University · Data Science III (PPOL 5205) · Fall 2026</p>
   </div>
+  <p class="cover-by mono"><span id="cover-name"></span>Georgetown University · Data Science III (PPOL 5205) · Fall 2026</p>
   <p class="scroll-cue cover-cue">Scroll <span aria-hidden="true">↓</span></p>
 </section>
 
@@ -105,6 +110,7 @@
       </div>
     </div>
     <div class="ped-side">
+      <figure class="ped-anim" id="ped-anim" aria-label="Animation: a robotaxi approaches a crosswalk at night, brakes, and makes contact with a pedestrian"></figure>
       <p class="side-head mono">Compare</p>
       <div class="mini"><div class="waffle small" id="waffle-car" aria-hidden="true"></div><p><strong id="car-rate">12</strong>of 100 with other cars, SUVs, pickups or vans</p></div>
       <div class="mini"><div class="waffle small" id="waffle-truck" aria-hidden="true"></div><p><strong id="truck-rate">4</strong>of 100 with heavy trucks or buses</p></div>
@@ -196,28 +202,28 @@
     <h2>Four findings both methods agree on</h2>
     <p class="note">The rules read checkbox fields. The topics read free text. Where they overlap, the finding stands on firmer ground.</p>
     <div class="venn" role="group" aria-label="Venn diagram of findings from association rules, the topic model, and both">
-      <svg viewBox="0 -34 960 508" aria-hidden="true">
-        <defs><clipPath id="clip-left"><ellipse cx="300" cy="220" rx="290" ry="210"/></clipPath></defs>
-        <ellipse class="lens" cx="640" cy="220" rx="290" ry="210" clip-path="url(#clip-left)"/>
-        <ellipse class="ring" cx="300" cy="220" rx="290" ry="210"/>
-        <ellipse class="ring" cx="640" cy="220" rx="290" ry="210"/>
-        <text class="ring-label" x="300" y="-12" text-anchor="middle">ASSOCIATION RULES · CHECKBOX FIELDS</text>
-        <text class="ring-label" x="640" y="464" text-anchor="middle">TOPIC MODEL · NARRATIVES</text>
+      <svg viewBox="0 -34 960 556" aria-hidden="true">
+        <defs><clipPath id="clip-left"><ellipse cx="315" cy="244" rx="305" ry="244"/></clipPath></defs>
+        <ellipse class="lens" cx="645" cy="244" rx="305" ry="244" clip-path="url(#clip-left)"/>
+        <ellipse class="ring" cx="315" cy="244" rx="305" ry="244"/>
+        <ellipse class="ring" cx="645" cy="244" rx="305" ry="244"/>
+        <text class="ring-label" x="315" y="-12" text-anchor="middle">ASSOCIATION RULES · CHECKBOX FIELDS</text>
+        <text class="ring-label" x="645" y="512" text-anchor="middle">TOPIC MODEL · NARRATIVES</text>
       </svg>
       <div class="v-group v-left"><p class="v-head mono">Only the rules</p><ul>
-        <li><b>Pedestrian or cyclist → injury</b><span class="mono">6.1× average · 24 crashes, too few for a topic</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="ped"></span><b>Pedestrian or cyclist → injury</b><span class="mono v-detail">6.1× average · 24 crashes, too few for a topic</span></li>
       </ul></div>
       <div class="v-group v-mid"><p class="v-head mono">Both</p><ul>
-        <li><b>Rear-ended while stopped</b><span class="mono">rules 91% · topics 33%</span></li>
-        <li><b>Rear-ends injure more</b><span class="mono">2.6–2.9× · +6.4 pts</span></li>
-        <li><b>Large vehicles, few injuries</b><span class="mono">3.5% injured · −8.2 pts</span></li>
-        <li><b>Backed into the front</b><span class="mono">72% · in 2 topics</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="stopsign"></span><b>Rear-ended while stopped</b><span class="mono v-detail">rules 91% · topics 33%</span></li>
+        <li tabindex="0"><span class="v-thumb plus" data-scene="queue"></span><b>Rear-ends injure more</b><span class="mono v-detail">2.6–2.9× · +6.4 pts</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="narrow"></span><b>Large vehicles, few injuries</b><span class="mono v-detail">3.5% injured · −8.2 pts</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="backing"></span><b>Backed into the front</b><span class="mono v-detail">72% · in 2 topics</span></li>
       </ul></div>
       <div class="v-group v-right"><p class="v-head mono">Only the narratives</p><ul>
-        <li><b>Curbside pickup and drop-off</b><span class="mono">10.6% of narrative content</span></li>
-        <li><b>Dual left-turn lanes</b><span class="mono">11.0%</span></li>
-        <li><b>Scrapes at parking-lot entrances</b><span class="mono">6.0%</span></li>
-        <li><b>Downed utility lines</b><span class="mono">within a 7.3% topic</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="pickup"></span><b>Curbside pickup</b><span class="mono v-detail">10.6% of narrative content</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="dualleft"></span><b>Dual left turns</b><span class="mono v-detail">11.0%</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="lot"></span><b>Lot-entrance scrapes</b><span class="mono v-detail">6.0%</span></li>
+        <li tabindex="0"><span class="v-thumb" data-scene="hazard"></span><b>Downed utility lines</b><span class="mono v-detail">within a 7.3% topic</span></li>
       </ul></div>
     </div>
     <div id="agree-table" hidden></div>

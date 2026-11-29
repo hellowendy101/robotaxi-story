@@ -482,3 +482,85 @@ h3.sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; mar
 /* cover: keep the busy horizon above the title */
 .cover { padding-bottom: 8vh; }
 .cover-title { font-size: clamp(3rem, 7.5vw, 6.2rem); }
+
+/* ---------- v6: cover seen from inside the cabin ---------- */
+.cover { align-items: flex-start; padding-top: 12vh; padding-bottom: 0; }
+.cover::after { display: none; }
+.cabin { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.cabin-frame { fill: #0b0d11; }
+.dash { fill: #111419; } .dash-edge { fill: none; stroke: #2a2f37; stroke-width: 3; }
+.screen rect { fill: #071a2b; stroke: #1f6fbf; stroke-width: 2; }
+.screen .scr-1 { font: 700 30px Overpass, sans-serif; fill: #8fd3ff; letter-spacing: 3px; }
+.screen .scr-2 { font: 500 17px 'IBM Plex Mono', monospace; fill: #5fa8d8; letter-spacing: 1px; }
+.wheel { animation: wheelDrift 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.wheel-rim { fill: none; stroke: #23272e; stroke-width: 30; } .wheel-gap { fill: none; }
+.wheel-spoke { stroke: #23272e; stroke-width: 26; stroke-linecap: round; } .wheel-hub { fill: #1a1d22; stroke: #2f343c; stroke-width: 3; }
+.wheel-txt { font: 600 15px 'IBM Plex Mono', monospace; fill: #6e7682; letter-spacing: 2px; }
+@keyframes wheelDrift { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+.hud { left: auto; right: max(16px, calc((100vw - 1120px) / 2)); text-align: right; top: 20px; }
+.cover-text { z-index: 2; }
+.cover-title { font-size: clamp(2.3rem, 6.4vw, 6.4rem); white-space: nowrap; margin-bottom: .2em; }
+.cover-sub { margin-bottom: 0; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.cover-by { position: absolute; z-index: 2; right: max(16px, calc((100vw - 1120px) / 2)); bottom: 7vh; margin: 0; border-top: 1px solid rgba(255,255,255,.25); }
+.cover-cue { right: auto; left: 50%; transform: translateX(-50%); bottom: 14px; }
+@media (max-width: 760px) {
+  .cover-title { white-space: normal; }
+  .cover-by { left: 16px; right: 16px; bottom: 9vh; font-size: .66rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wheel { animation: none; } }
+
+/* ---------- v6: one look for the robotaxi everywhere: white body, blue sensor; other vehicles grey ---------- */
+.robotaxi .body { fill: #ffffff; stroke: var(--blue); stroke-width: 1.8; }
+.robotaxi .roof { fill: var(--blue); stroke: #0e2a4d; }
+.other .body { fill: #9a9a94; stroke: var(--ink); }
+.tscene .t-rt { fill: #ffffff; stroke: var(--blue); stroke-width: 1.8; }
+.tscene .t-roof { fill: var(--blue); stroke: #0e2a4d; }
+.tscene .t-car { fill: #9a9a94; stroke: #1b1b19; }
+.tscene .t-door { fill: #ffffff; stroke: var(--blue); }
+.tscene.night .t-car { fill: #7d828a; }
+.r-dome { fill: var(--blue); }
+
+/* ---------- v6: page 4 cards ---------- */
+.anim-pole .robotaxi { animation: creep 3.4s ease-out infinite; }
+.card p small { display: block; font-family: var(--serif); font-weight: 400; font-size: .8rem; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+/* ---------- v6: page 6 pedestrian animation ---------- */
+.ped-anim { margin: 0 0 18px; }
+.ped-anim svg.real { width: 100%; max-width: 420px; border: 2px solid var(--ink); display: block; }
+.p-taxi { animation: pTaxi 7s cubic-bezier(.25,.6,.35,1) infinite; }
+.p-hit { animation: pHit 7s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.p-leg1, .p-leg2 { transform-box: fill-box; transform-origin: 50% 0; }
+.p-leg1 { animation: pLeg 7s linear infinite; } .p-leg2 { animation: pLeg 7s linear infinite reverse; }
+@keyframes pTaxi { 0% { transform: translateX(-430px); } 38%, 100% { transform: translateX(0); } }
+@keyframes pHit { 0%, 38% { transform: none; } 43%, 100% { transform: translateX(7px) rotate(9deg); } }
+@keyframes pLeg { 0%, 8%, 16%, 24%, 32% { transform: rotate(14deg); } 4%, 12%, 20%, 28%, 36% { transform: rotate(-14deg); } 38%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ped-real * { animation: none !important; } }
+
+/* ---------- v6: page 9 Venn with scene thumbnails ---------- */
+.venn .ring { stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 1.4s ease; }
+.scene.seen .venn .ring { stroke-dashoffset: 0; }
+.scene.seen .venn .ring:last-of-type { transition-delay: .3s; }
+.v-group ul { display: grid; gap: 10px 10px; }
+.v-mid ul, .v-right ul { grid-template-columns: 1fr 1fr; }
+.v-group li { margin: 0; position: relative; outline: none; }
+.v-thumb { display: block; border: 1.5px solid var(--ink); background: #4a4d52; line-height: 0; margin-bottom: 4px; position: relative; }
+.v-thumb.plus::after { content: "+ injury"; position: absolute; top: 3px; right: 3px; font: 600 .58rem var(--mono); line-height: 1; color: #fff; background: var(--orange); padding: 2px 4px; }
+.v-left li { max-width: 200px; }
+.v-group li b { font-size: .8rem; }
+.v-mid li b { font-size: .76rem; }
+.v-detail { display: block; max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+.v-group li:hover .v-detail, .v-group li:focus .v-detail { max-height: 3em; }
+.v-mid { left: 37.5%; width: 25%; }
+.v-right { left: 63%; width: 32%; }
+.v-left { left: 5%; width: 27%; }
+@media (max-width: 900px) {
+  .v-group ul, .v-mid ul, .v-right ul { grid-template-columns: 1fr 1fr; }
+  .v-detail { max-height: none; }
+}
+/* thumbnails inside the Venn must not inherit the full-size diagram rule (.venn svg) */
+.venn .v-thumb svg { position: static; inset: auto; width: 100%; height: auto; }
+.venn { aspect-ratio: 960 / 556; }
+.venn .ring { stroke-dasharray: 1800; stroke-dashoffset: 1800; }
+.v-left { left: 5%; width: 25%; }
+.v-mid { left: 36.5%; width: 26.5%; }
+.v-right { left: 64.5%; width: 30%; }

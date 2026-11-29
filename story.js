@@ -79,9 +79,9 @@ function sketch(type, labelled = false) {
   const lab = (x, y, t) => (labelled ? `<text class="sketch-label" x="${x}" y="${y}">${t}</text>` : "");
   let body = "";
   if (type === "stopped") body = `<line class="edge-line" x1="32" y1="14" x2="80" y2="14"/>${arrow(55, 118, 55, 104)}${car(55, 36, "robotaxi")}${car(55, 76, "other")}${impact(55, 56)}${lab(70, 30, "ROBOTAXI (STOPPED)")}${lab(70, 96, "VEHICLE 2")}`;
-  if (type === "moving") body = `${car(55, 55, "robotaxi")}${car(105, 60, "other")}${arrow(110, 100, 86, 70)}${impact(66, 55)}`;
+  if (type === "moving") body = `${car(55, 55, "robotaxi")}${car(105, 60, "other")}<path class="arrow" d="M110,106 C110,88 98,82 90,70" style="marker-end:url(#${id})"/>${impact(66, 55)}`;
   if (type === "pedestrian") body = `${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${86 + i * 7}" y="30" width="4" height="12" fill="#fff"/>`).join("")}${car(105, 62, "robotaxi")}<g transform="translate(100,36)"><circle class="ped-dot" r="4"/></g>${impact(102, 41)}`;
-  if (type === "fixed") body = `<circle class="pole" cx="138" cy="29" r="4.5"/>${car(126, 52, "robotaxi")}${impact(136, 32)}`;
+  if (type === "fixed") body = `<rect x="92" y="24" width="30" height="7" fill="#fff" stroke="#1b1b19" stroke-width="1"/>${[0, 1, 2, 3].map((i) => `<polygon points="${94 + i * 7},24 ${98 + i * 7},24 ${94 + i * 7},31 ${90 + i * 7},31" fill="#eb6834"/>`).join("")}<rect x="94" y="31" width="2" height="5" fill="#1b1b19"/><rect x="118" y="31" width="2" height="5" fill="#1b1b19"/>${car(105, 54, "robotaxi")}${impact(105, 33)}`;
   return `<svg viewBox="0 0 160 120" class="anim-${{ stopped: "rear", moving: "move", pedestrian: "ped", fixed: "pole" }[type]}" role="img" aria-hidden="true">${road}${body}</svg>`;
 }
 
@@ -117,16 +117,16 @@ $("#replay-map").addEventListener("click", playYears);
 
 // ---------- 03 guess ----------
 const OPTIONS = [
-  ["moving", "Moving, crashed into another vehicle"],
-  ["stopped", "Stopped, hit by another vehicle"],
-  ["pedestrian", "Hit a pedestrian or cyclist"],
-  ["fixed", "Hit a pole, curb or barrier"]
+  ["moving", "Moving, collided with another vehicle", "e.g. a car merging into its lane"],
+  ["stopped", "Stopped, hit by another vehicle", "e.g. waiting at a red light"],
+  ["pedestrian", "Hit a pedestrian or cyclist", "e.g. someone in a crosswalk"],
+  ["fixed", "Hit an object", "e.g. a barrier, gate or debris"]
 ];
 let guess = null;
-OPTIONS.forEach(([key, label], i) => {
+OPTIONS.forEach(([key, label, eg], i) => {
   const b = document.createElement("button");
   b.className = "card"; b.type = "button"; b.dataset.key = key;
-  b.innerHTML = `<span class="tag-letter">${"ABCD"[i]}</span>${sketch(key)}<p>${label}</p>`;
+  b.innerHTML = `<span class="tag-letter">${"ABCD"[i]}</span>${sketch(key)}<p>${label}<small>${eg}</small></p>`;
   b.addEventListener("click", () => {
     guess = key;
     document.querySelectorAll(".card").forEach((c) => c.classList.toggle("picked", c === b));
@@ -138,7 +138,7 @@ OPTIONS.forEach(([key, label], i) => {
 
 // ---------- 04 answer ----------
 $(".big-anim").innerHTML = window.SCENES ? SCENES.realistic() : sketch("stopped", true);
-const LABELS = { stopped: "Stopped, hit by another vehicle", moving: "Moving, crashed into another vehicle", other: "Other", fixed: "Hit a fixed object", pedestrian: "Hit a pedestrian or cyclist" };
+const LABELS = { stopped: "Stopped, hit by another vehicle", moving: "Moving, collided with another vehicle", other: "Other", fixed: "Hit a fixed object", pedestrian: "Hit a pedestrian or cyclist" };
 const scen = Object.entries(S.scenario_pct).sort((a, b) => b[1] - a[1]);
 const maxScen = scen[0][1];
 $("#scenario-bars").innerHTML = scen.map(([k, v]) => `<div class="bar-row"><span>${LABELS[k] || k}</span><div class="bar-track"><div class="bar ${k === "stopped" ? "hl-bar" : ""}" data-w="${(v / maxScen) * 82}"></div><span class="bar-val" data-left="${(v / maxScen) * 82}">${pct(v, 1)}</span></div></div>`).join("");
@@ -173,6 +173,13 @@ function fillWaffles(scope) {
     w.dataset.done = 1;
     [...w.children].slice(0, +w.dataset.n).forEach((cell, i) => setTimeout(() => cell.classList.add("fill"), 25 * i));
   });
+}
+
+// ---------- 06 pedestrians: realistic crosswalk animation; 09 Venn thumbnails ----------
+if (window.SCENES) {
+  $("#ped-anim").innerHTML = SCENES.realisticPed();
+  document.querySelectorAll(".v-thumb[data-scene]").forEach((el) => (el.innerHTML = SCENES.scene(el.dataset.scene)));
+  SCENES.freeze(document);
 }
 
 // ---------- 06 topics: bar chart + evidence panel ----------

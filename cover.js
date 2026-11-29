@@ -54,7 +54,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     F = Math.max(W, H * 1.4) * 0.62;
   }
-  const proj = (x, y, z) => (z < 0.6 ? null : [W / 2 + (F * x) / z, H * 0.3 - (F * (y - CAM_H)) / z]);
+  const proj = (x, y, z) => (z < 0.6 ? null : [W / 2 + (F * x) / z, H * 0.44 - (F * (y - CAM_H)) / z]);
   const COLORS = { edge: "120,230,255", curb: "90,200,240", lane: "245,250,255", bldg: "70,170,255", "bldg-edge": "130,215,255", pole: "160,220,255", tree: "90,220,190" };
 
   let offset = 0, last = 0, tracked = 0, running = true;
