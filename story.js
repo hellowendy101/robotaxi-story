@@ -1,8 +1,6 @@
 // ---------- settings to fill in ----------
-const CONFIG = {
-  author: "",          // "Jingwen Xiao",
-  explorerUrl: ""      // Streamlit Community Cloud link, once deployed
-};
+// name and explorer link live in config.js; if that file is missing or has a typo, the story still runs
+const CONFIG = Object.assign({ author: "", explorerUrl: "" }, window.CONFIG || {});
 
 const S = window.STORY;
 const $ = (sel) => document.querySelector(sel);
@@ -60,10 +58,10 @@ const AGREE = [
 ];
 
 const METROS = [
-  ["Phoenix", -112.07, 33.45, 2020], ["San Francisco", -122.42, 37.77, 2024], ["Los Angeles", -118.24, 34.05, 2024],
-  ["Austin", -97.74, 30.27, 2025], ["Atlanta", -84.39, 33.75, 2025], ["Las Vegas", -115.14, 36.17, 2025],
-  ["Miami", -80.19, 25.76, 2026], ["Dallas", -96.80, 32.78, 2026], ["Houston", -95.37, 29.76, 2026],
-  ["San Antonio", -98.49, 29.42, 2026], ["Orlando", -81.38, 28.54, 2026], ["Denver", -104.99, 39.74, 2026]
+  ["Phoenix", -112.07, 33.45, 2020, "start", 15, 6], ["San Francisco", -122.42, 37.77, 2024, "end", -15, 6], ["Los Angeles", -118.24, 34.05, 2024, "end", -15, 8],
+  ["Austin", -97.74, 30.27, 2025, "end", -15, -4], ["Atlanta", -84.39, 33.75, 2025, "start", 15, 6], ["Las Vegas", -115.14, 36.17, 2025, "start", 15, 2],
+  ["Miami", -80.19, 25.76, 2026, "start", 15, 6], ["Dallas", -96.80, 32.78, 2026, "start", 15, 2], ["Houston", -95.37, 29.76, 2026, "start", 15, 10],
+  ["San Antonio", -98.49, 29.42, 2026, "end", -15, 18], ["Orlando", -81.38, 28.54, 2026, "start", 15, 6], ["Denver", -104.99, 39.74, 2026, "start", 15, 6]
 ];
 const DC = [-77.04, 38.91];
 const FIPS = { "01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY" };
@@ -100,16 +98,20 @@ const metroList = $("#metro-list");
 let mapTimer = null;
 function playYears() {
   clearInterval(mapTimer);
+  document.querySelectorAll(".dc-reveal").forEach((g) => g.classList.remove("on"));
   let yr = 2020;
   const step = () => {
     $("#year").textContent = yr;
     const on = METROS.filter((m) => m[3] <= yr).length;
     $("#metro-count").textContent = `${on} metro${on > 1 ? "s" : ""} with public robotaxi rides`;
     document.querySelectorAll(".metro").forEach((g) => g.classList.toggle("on", +g.dataset.year <= yr));
-    if (yr++ >= 2026) clearInterval(mapTimer);
+    if (yr++ >= 2026) {
+      clearInterval(mapTimer);
+      setTimeout(() => document.querySelectorAll(".dc-reveal").forEach((g) => g.classList.add("on")), 700);
+    }
   };
   step();
-  mapTimer = setInterval(step, 850);
+  mapTimer = setInterval(step, 900);
 }
 $("#replay-map").addEventListener("click", playYears);
 
@@ -124,18 +126,18 @@ let guess = null;
 OPTIONS.forEach(([key, label], i) => {
   const b = document.createElement("button");
   b.className = "card"; b.type = "button"; b.dataset.key = key;
-  b.innerHTML = `<span class="tag-letter">OPTION ${"ABCD"[i]}</span>${sketch(key)}<p>${label}</p>`;
+  b.innerHTML = `<span class="tag-letter">${"ABCD"[i]}</span>${sketch(key)}<p>${label}</p>`;
   b.addEventListener("click", () => {
     guess = key;
     document.querySelectorAll(".card").forEach((c) => c.classList.toggle("picked", c === b));
-    $("#guess-feedback").textContent = `Logged: option ${"ABCD"[i]}. Scroll down for the answer ↓`;
+    $("#guess-feedback").textContent = `You picked ${"ABCD"[i]}. Scroll down for the answer ↓`;
     showGuess();
   });
   $("#guess-grid").appendChild(b);
 });
 
 // ---------- 04 answer ----------
-$(".big-anim").innerHTML = sketch("stopped", true);
+$(".big-anim").innerHTML = window.SCENES ? SCENES.realistic() : sketch("stopped", true);
 const LABELS = { stopped: "Stopped, hit by another vehicle", moving: "Moving, crashed into another vehicle", other: "Other", fixed: "Hit a fixed object", pedestrian: "Hit a pedestrian or cyclist" };
 const scen = Object.entries(S.scenario_pct).sort((a, b) => b[1] - a[1]);
 const maxScen = scen[0][1];
@@ -146,8 +148,14 @@ function showGuess() {
   const top = scen[0][0], name = OPTIONS.find((o) => o[0] === guess)[1];
   $("#your-guess").textContent = guess === top ? `You picked "${name}". Correct.` : `You picked "${name}". Most people guess a moving crash, but the answer is below.`;
 }
-$("#rear-stopped").textContent = pct(S.rear_pct["Stopped or parked"]);
-$("#rear-moving").textContent = pct(S.rear_pct["Moving"]);
+// plain-language fraction closest to a share (e.g. 0.67 -> "2 in 3")
+const FRACS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5]];
+const frac = (p) => FRACS.reduce((best, f) => (Math.abs(f[0] / f[1] - p) < Math.abs(best[0] / best[1] - p) ? f : best));
+[["hw-stopped", S.rear_pct["Stopped or parked"]], ["hw-moving", S.rear_pct["Moving"]]].forEach(([id, p]) => {
+  const n = Math.round(p / 10), f = frac(p / 100);
+  $(`#${id}`).innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? "fill" : ""}"></i>`).join("");
+  $(`#${id}-frac`).innerHTML = `${f[0]} in ${f[1]} <span class="mono">(${Math.round(p)}%)</span>`;
+});
 
 // ---------- 05 pedestrians ----------
 function waffle(el, n) {
@@ -179,21 +187,35 @@ function showTopic(i) {
     { up: `More common when someone was injured (${d > 0 ? "+" : ""}${d.toFixed(1)} pts, 95% CI ${lo.toFixed(1)} to ${hi.toFixed(1)})`,
       down: `Less common when someone was injured (${d.toFixed(1)} pts, 95% CI ${lo.toFixed(1)} to ${hi.toFixed(1)})`,
       flat: "No clear difference between injury and non-injury crashes" }[c];
-  $("#evidence").innerHTML = `<p class="ev-tag mono">EVIDENCE · ${t.crashes} crashes</p><h4>${t.name}</h4><p class="ev-desc">${t.desc}</p>
+  $("#evidence").innerHTML = `${window.SCENES ? `<div class="ev-scene">${SCENES.topic(i)}</div>` : ""}<p class="ev-tag mono">EVIDENCE · ${t.crashes} crashes</p><h4>${t.name}</h4><p class="ev-desc">${t.desc}</p>
     <blockquote>"${t.quote}"</blockquote><p class="ev-inj ${c}">${inj}</p>`;
   document.querySelectorAll(".tbar").forEach((b) => b.classList.toggle("active", +b.dataset.i === i));
+  if (window.SCENES) SCENES.freeze($("#evidence"));
 }
 document.querySelectorAll(".tbar").forEach((b) => b.addEventListener("click", () => showTopic(+b.dataset.i)));
 showTopic(0);
 
 // ---------- 07 rules: lift chart ----------
 const MAX_LIFT = 8;
-const ruleRow = (r) => `<div class="lrow"><p class="lrow-label">${r.ifs} <span class="arrow-to">→ ${r.then}</span></p>
+const ruleRow = (r, i) => `<div class="lrow"><div class="lrow-label">${window.SCENES ? `<span class="thumb">${SCENES.rule(i)}</span>` : ""}<p>${r.ifs} <span class="arrow-to">→ ${r.then}</span></p></div>
   <div class="lrow-track"><i class="chance" style="left:${100 / MAX_LIFT}%"></i><span class="lrow-fill" data-w="${(r.lift / MAX_LIFT) * 100}"></span>
-  <span class="lrow-val mono" style="left:${(r.lift / MAX_LIFT) * 100}%"><b>${r.lift.toFixed(1)}×</b> ${Math.round(r.conf)}% · ${r.n} crashes</span></div></div>`;
-$("#rules-typical").innerHTML = RULES_TYPICAL.map(ruleRow).join("");
-$("#rules-injury").innerHTML = RULES_INJURY.map(ruleRow).join("");
+  <span class="lrow-val mono ${r.lift / MAX_LIFT > .6 ? "inside" : ""}" style="${r.lift / MAX_LIFT > .6 ? `right:${100 - (r.lift / MAX_LIFT) * 100}%` : `left:${(r.lift / MAX_LIFT) * 100}%`}"><b>${r.lift.toFixed(1)}×</b> ${Math.round(r.conf)}% · ${r.n} crashes</span></div></div>`;
+$("#rules-typical").innerHTML = RULES_TYPICAL.map((r, i) => ruleRow(r, i)).join("");
+$("#rules-injury").innerHTML = RULES_INJURY.map((r, i) => ruleRow(r, i + 3)).join("");
+if (window.SCENES) SCENES.freeze(document);
 $("#lift-axis").innerHTML = `<span></span><div class="axis-track">${[0, 1, 2, 3, 4, 5, 6, 7].map((v) => `<span style="left:${(v / MAX_LIFT) * 100}%">${v}×${v === 1 ? " chance" : ""}</span>`).join("")}</div>`;
+
+// ---------- 06 method panel: topic vs. checkbox field ----------
+const CHECKS = [["Parking-lot entrances", "parking lot", 80, 8], ["Parked for pickup or drop-off", "parked", 57, 8],
+  ["Large vehicles squeezing past", "heavy truck or bus", 48, 13], ["Dual left-turn lanes", "robotaxi turning left", 21, 4]];
+$("#check-rows").innerHTML = CHECKS.map(([t, f, yes, all]) => `<div class="ck"><p class="ck-lab"><b>${t}</b> · coded ${f}</p>
+  <div class="ck-bar"><span class="ck-yes" data-w="${yes}"></span></div><div class="ck-bar"><span class="ck-all" data-w="${all}"></span></div>
+  <p class="ck-val mono">${yes}% vs ${all}%</p></div>`).join("");
+
+// ---------- 07 method panel: stability funnel ----------
+$("#funnel").innerHTML = [["How crashes happen", 24, 14], ["Injury", 12, 3]].map(([lab, passed, stable]) => `<div class="fn-row">
+  <p class="fn-lab"><b>${lab}</b><span class="mono">${passed} passed thresholds → ${stable} stable</span></p>
+  <div class="fn-units">${Array.from({ length: passed }, (_, i) => `<i class="${i < stable ? "fill" : ""}"></i>`).join("")}</div></div>`).join("");
 
 // ---------- 08 agreement ----------
 $("#agree-table").innerHTML = `<div class="row head" role="row"><span>Finding</span><span>Rules (checkbox fields)</span><span>Topics (narratives)</span><span>Verdict</span></div>` +
@@ -208,25 +230,29 @@ $("#snow-zero").textContent = S.snow_crashes;
 // ---------- 11 end ----------
 if (CONFIG.explorerUrl) $("#explorer-link").href = CONFIG.explorerUrl;
 else { $("#explorer-link").classList.add("disabled"); $("#explorer-link").textContent = "Streamlit explorer: local prototype"; }
-if (CONFIG.author) $("#byline").textContent = `${CONFIG.author} · PPOL 5205 Concept Showcase · Georgetown University`;
+if (CONFIG.author) { $("#byline").textContent = `${CONFIG.author} · PPOL 5205 Concept Showcase · Georgetown University`; $("#cover-name").textContent = `${CONFIG.author} · `; }
 
 // ---------- maps (need internet for D3 and the U.S. outline) ----------
 function drawMaps() {
   if (!window.d3 || !window.topojson) return mapFallback();
   d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then((us) => {
-    const states = topojson.feature(us, us.objects.states).features.filter((f) => FIPS[f.id]);
+    const states = topojson.feature(us, us.objects.states).features.filter((f) => FIPS[f.id] && !["02", "15"].includes(f.id));   // lower 48 + DC, so the map can be larger
     const W = 960, H = 600, proj = d3.geoAlbersUsa().fitSize([W, H], { type: "FeatureCollection", features: states }), path = d3.geoPath(proj);
     // metro map
     const m = d3.select("#metro-map").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
     m.append("g").selectAll("path").data(states).join("path").attr("class", "state").attr("d", path);
     const g = m.append("g").selectAll("g").data(METROS).join("g").attr("class", "metro").attr("data-year", (d) => d[3])
       .attr("transform", (d) => `translate(${proj([d[1], d[2]])})`);
-    g.append("circle").attr("r", 9);
-    g.append("text").attr("x", 13).attr("y", 4).text((d) => d[0]);
-    const dc = m.append("g").attr("class", "dc-mark").attr("transform", `translate(${proj(DC)})`);
-    dc.append("circle").attr("r", 8);
-    dc.append("text").attr("class", "q").attr("x", -4).attr("y", 5).text("?");
-    dc.append("text").attr("x", 14).attr("y", 5).text("Washington, DC");
+    g.append("circle").attr("r", 10);
+    g.append("text").attr("text-anchor", (d) => d[4]).attr("x", (d) => d[5]).attr("y", (d) => d[6]).text((d) => d[0]);
+    const dc = m.append("g").attr("class", "dc-mark dc-reveal").attr("transform", `translate(${proj(DC)})`);
+    dc.append("circle").attr("r", 11);
+    dc.append("text").attr("class", "q").attr("text-anchor", "middle").attr("y", 6).text("?");
+    const call = dc.append("g").attr("class", "dc-callout");
+    call.append("line").attr("x1", 0).attr("y1", -12).attr("x2", 0).attr("y2", -58);
+    call.append("rect").attr("x", -232).attr("y", -126).attr("width", 262).attr("height", 68);
+    call.append("text").attr("x", -218).attr("y", -97).text("DC is deciding whether");
+    call.append("text").attr("x", -218).attr("y", -72).text("to be next.");
     // state choropleth
     const color = d3.scaleSqrt().domain([0, d3.max(Object.values(counts))]).range(["#e9e5da", "#1f5fae"]);
     const s = d3.select("#state-map").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
