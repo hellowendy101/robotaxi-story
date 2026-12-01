@@ -499,8 +499,10 @@ h3.sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; mar
 @keyframes wheelDrift { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
 .hud { left: auto; right: max(16px, calc((100vw - 1120px) / 2)); text-align: right; top: 20px; }
 .cover-text { z-index: 2; }
-.cover-title { font-size: clamp(2.3rem, 6.4vw, 6.4rem); white-space: nowrap; margin-bottom: .2em; }
-.cover-sub { margin-bottom: 0; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.cover-title { font-size: clamp(2.3rem, 6.4vw, 6.4rem); white-space: nowrap; margin-bottom: .35em; }
+.cover-sub { margin-bottom: 0; max-width: 52ch; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.cover-method { font-family: var(--sans); font-size: clamp(.9rem, 1.3vw, 1.05rem); color: rgba(255,255,255,.62); margin-top: 1em; max-width: 60ch; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+@media (max-width: 600px) { .cover-text { background: rgba(6,8,12,.72); padding: 12px; margin: 0 -12px; width: calc(100% + 24px); } .cover-method { color: rgba(255,255,255,.75); } }
 .cover-by { position: absolute; z-index: 2; right: max(16px, calc((100vw - 1120px) / 2)); bottom: 7vh; margin: 0; border-top: 1px solid rgba(255,255,255,.25); }
 .cover-cue { right: auto; left: 50%; transform: translateX(-50%); bottom: 14px; }
 @media (max-width: 760px) {
