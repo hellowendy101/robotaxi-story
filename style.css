@@ -595,12 +595,16 @@ h3.sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; mar
 .venn.v2 .v-mid ul { gap: 8px 12px; }
 .venn.v2 .v-mid li b { font-size: .84rem; }
 @media (max-width: 600px) { .cover { padding-top: 72px; } .cover .form-tag { margin-bottom: 1.2em; } .cover-by { bottom: 40px; background: rgba(6,8,12,.85); padding: 10px 0 6px; } .cover-by .by-method { font-size: .8rem; } .cover .screen { display: none; } }
-.screen .scr-lab { font: 600 11px 'IBM Plex Mono', monospace; fill: #4f86b3; letter-spacing: 2px; }
-.screen .scr-3 { font: 500 16px Overpass, sans-serif; fill: #b9e2ff; }
-.screen .scr-4 { font: 500 14px 'IBM Plex Mono', monospace; fill: #8fd3ff; }
-.screen #scr-name { font-weight: 700; fill: #fff; }
-.screen .scr-by { font-size: 11px; font-weight: 600; fill: #4f86b3; letter-spacing: 2px; }
-.cover .form-tag { max-width: calc(100% - 190px); }
-@media (max-width: 600px) { .cover .form-tag { max-width: none; } }
+.screen-info rect { fill: rgba(10,18,28,.92); stroke: rgba(143,211,255,.35); stroke-width: 1.5; }
+.screen-info .info-bar { fill: #f2c14e; stroke: none; }
+.screen-info .info-rule { stroke: rgba(143,211,255,.22); stroke-width: 1; }
+.screen .scr-lab { font: 600 11px 'IBM Plex Mono', monospace; fill: #f2c14e; letter-spacing: 3px; }
+.screen .scr-3 { font: 500 18px Overpass, sans-serif; fill: #eef6ff; }
+.screen .scr-name { font: 700 16px Overpass, sans-serif; fill: #fff; }
+.screen .scr-4 { font: 500 13px 'IBM Plex Mono', monospace; fill: #8fb8d8; }
+.auto-badge rect { fill: #071a2b; stroke: #3d8fd9; stroke-width: 2; }
+.auto-badge text { font: 700 17px Overpass, sans-serif; fill: #8fd3ff; letter-spacing: 2px; }
 .cover-by { display: none; }
 @media (max-width: 600px) { .cover-by { display: inline-block; } }
+.cover .form-tag { max-width: calc(100% - 190px); }
+@media (max-width: 600px) { .cover .form-tag { max-width: none; } }

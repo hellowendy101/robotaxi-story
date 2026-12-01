@@ -19,11 +19,10 @@
   <canvas id="lidar" aria-hidden="true"></canvas>
   <svg class="cabin" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path class="cabin-frame" d="M0,0 H1600 V70 Q800,40 0,70 Z"/>
-    <path class="cabin-frame" d="M0,0 L110,0 L300,640 L0,700 Z"/><path class="cabin-frame" d="M1600,0 L1490,0 L1300,640 L1600,700 Z"/>
-    <path class="dash" d="M0,640 Q800,560 1600,640 V900 H0 Z"/><path class="dash-edge" d="M0,640 Q800,560 1600,640"/>
-    <g class="screen"><rect x="560" y="650" width="300" height="124" rx="10"/><text x="710" y="703" text-anchor="middle" class="scr-1">AUTONOMOUS</text><text x="710" y="742" text-anchor="middle" class="scr-2">24 MPH · LIDAR ACTIVE</text></g>
-    <g class="screen screen-info"><rect x="890" y="650" width="420" height="124" rx="10"/><text x="912" y="675" class="scr-lab">PROJECT</text><text x="912" y="697" class="scr-3">Text and pattern mining of Automated Driving</text><text x="912" y="716" class="scr-3">System (ADS) crash reports</text><text x="912" y="739" class="scr-4"><tspan class="scr-by">BY </tspan><tspan id="scr-name"></tspan></text><text x="912" y="759" class="scr-4">Georgetown University · Data Science III</text></g>
-    <g transform="translate(330 850)"><g class="wheel"><circle r="190" class="wheel-rim"/><circle r="150" class="wheel-gap"/><path class="wheel-spoke" d="M-150,0 H-55 M55,0 H150 M0,55 V150"/><circle r="55" class="wheel-hub"/><text y="8" text-anchor="middle" class="wheel-txt">NO DRIVER</text></g></g>
+    <path class="cabin-frame" d="M0,0 L110,0 L300,690 L0,750 Z"/><path class="cabin-frame" d="M1600,0 L1490,0 L1300,690 L1600,750 Z"/>
+    <path class="dash" d="M0,690 Q800,610 1600,690 V900 H0 Z"/><path class="dash-edge" d="M0,690 Q800,610 1600,690"/>
+    <g class="screen screen-info"><rect x="640" y="704" width="480" height="146" rx="12"/><rect class="info-bar" x="640" y="724" width="4" height="106"/><text x="668" y="736" class="scr-lab">PROJECT</text><text x="668" y="762" class="scr-3">Text and pattern mining of Automated Driving</text><text x="668" y="784" class="scr-3">System (ADS) crash reports</text><line class="info-rule" x1="668" y1="800" x2="1096" y2="800"/><text x="668" y="823" class="scr-name" id="scr-name"></text><text x="668" y="841" class="scr-4">Georgetown University · Data Science III</text></g>
+    <g transform="translate(330 850)"><g class="wheel"><circle r="190" class="wheel-rim"/><circle r="150" class="wheel-gap"/><path class="wheel-spoke" d="M-150,0 H-55 M55,0 H150 M0,55 V150"/><circle r="55" class="wheel-hub"/><g class="auto-badge"><rect x="-74" y="-118" width="148" height="34" rx="6"/><text y="-95" text-anchor="middle">AUTONOMOUS</text></g><text y="8" text-anchor="middle" class="wheel-txt">NO DRIVER</text></g></g>
   </svg>
   <div class="hud mono" aria-hidden="true"><p>LIDAR · 360° · 10 HZ</p><p>OBJECTS TRACKED: <span id="hud-objects">27</span></p></div>
   <div class="cover-text">
