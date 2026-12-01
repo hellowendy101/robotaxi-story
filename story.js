@@ -238,7 +238,7 @@ $("#snow-zero").textContent = S.snow_crashes;
 // ---------- 11 end ----------
 if (CONFIG.explorerUrl) $("#explorer-link").href = CONFIG.explorerUrl;
 else { $("#explorer-link").classList.add("disabled"); $("#explorer-link").textContent = "Streamlit explorer: local prototype"; }
-if (CONFIG.author) { $("#byline").textContent = `${CONFIG.author} · PPOL 5205 Concept Showcase · Georgetown University`; $("#cover-name").textContent = `${CONFIG.author} · `; }
+if (CONFIG.author) { $("#byline").textContent = `${CONFIG.author} · PPOL 5205 Concept Showcase · Georgetown University`; $("#cover-name").textContent = `${CONFIG.author} · `; document.getElementById("scr-name").textContent = CONFIG.author; }
 
 // ---------- maps (need internet for D3 and the U.S. outline) ----------
 function drawMaps() {
